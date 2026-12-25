@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#222d4c">
+<meta name="robots" content="noindex">
+<title>更新弦伴</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#222d4c;color:#222d4c;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font:16px/1.6 system-ui,sans-serif}
+main{margin:18px;max-width:360px;background:#fff9e5;text-align:center;padding:28px 24px 20px;border:3px solid #131c34;border-radius:8px;box-shadow:0 6px #121b32,inset 0 -5px #eadbb0}
+img{border-radius:12px;image-rendering:pixelated}
+h1{font-size:24px;margin:8px 0}
+p{margin:8px 0 20px}
+button{font:inherit;color:inherit;background:#ffce50;font-weight:bold;border:2px solid;border-radius:5px;box-shadow:0 3px #222d4c,inset 0 -4px #ee933c;padding:10px;width:100%;cursor:pointer}
+button:disabled{opacity:.7}
+a{color:inherit;display:inline-block;margin-top:16px;padding:6px}
+</style>
+<main>
+ <img src="./icon-180.png" width="66" height="66" alt="">
+ <h1>更新弦伴</h1>
+ <p id="message" role="status">更新会保留本地收藏和导入谱。打开后，在左上角查看版本号。</p>
+ <button id="apply">更新并打开弦伴</button>
+ <a href="./">直接打开</a>
+</main>
+<script>!function(){const e=document.querySelector("#apply"),t=document.querySelector("#message");e.onclick=async()=>{e.disabled=!0,t.textContent="正在检查并下载更新，请保持联网。";try{"serviceWorker"in navigator&&await async function(e=()=>{}){if(!1===navigator.onLine)throw Error("当前离线，请联网后重试");if(!navigator.serviceWorker)throw Error("此浏览器无法自动更新，请在 Safari 中打开");let t,a,r=!1;const n=new Promise((e,a)=>{t=setTimeout(()=>{r=!0,a(Error("更新超时，请稍后重试"))},25e3)});try{return await Promise.race([async function(){const t=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});t.active&&!t.installing&&await t.update();const n=t.installing||t.waiting||t.active;if(!n)throw Error();for("activated"===n.state||r||e();"activated"!==n.state&&!r;){if("redundant"===n.state)throw Error();"installed"===n.state&&n.postMessage("apply-update"),await new Promise(e=>{a=()=>n.removeEventListener("statechange",e),n.addEventListener("statechange",e,{once:!0})})}return n}(),n])}catch{throw Error(r?"更新超时，请稍后重试":"未能完成更新，请检查网络后重试")}finally{clearTimeout(t),a?.()}}(),location.replace("./")}catch(a){e.disabled=!1,t.textContent=a.message}}}();</script>
+</html>

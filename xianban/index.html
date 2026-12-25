@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#222d4c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="弦伴">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest"><title>弦伴 · 吉他跟弹</title><link rel="stylesheet" href="ui-c06918edd609.css">
+<body>
+<aside><header><b class="logo"><svg width="39" height="42" viewBox="0 0 40 42"><path fill="#ee653d" d="M20 40C13 40 -4 15 3 7Q7 1 20 1T37 7C44 15 27 40 20 40"/><path stroke="white" stroke-linecap="round" stroke-width="2.7" d="M10 16v5m5-10v14m5-17v21m5-17v12m5-9v5"/></svg>弦伴</b><button id="help" title="跟弹说明" data-icon="help"></button></header>
+<label data-icon="search"><input id="search" placeholder="搜索曲名、歌手"></label>
+<nav><button class="selected" id="all">全部</button><button id="setlist">精选 30</button><button id="fav" data-icon="heart">收藏</button><button id="mine">本机谱</button></nav>
+<div id="list"></div>
+<div id="updateStatus" role="status" hidden></div>
+<div class="libraryTools">
+ <button id="makeSong" data-icon="pencil">制作曲谱</button>
+ <button id="transcribe" data-icon="bars">音频扒谱</button>
+ <button id="importBtn" data-icon="plus">导入曲谱</button>
+ <button id="checkUpdate" data-icon="refresh"><span>检查更新</span></button>
+</div>
+</aside><div id="shade"></div>
+<main>
+<div class="hero"><canvas id="scene"></canvas>
+<div id="journey"></div><div class="actions"><button id="tune" title="吉他调音器" data-icon="tune">调音</button><button id="theme" title="切换风格" aria-label="切换风格"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22a10 10 0 1 1 10-10c0 6-8 1-8 5 0 2 3 5-2 5Z"/><circle cx="6" cy="12" r="1"/><circle cx="9" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg><span>风格</span></button><button id="like" title="收藏" data-icon="heart"></button><button id="size" title="调整谱面大小" aria-expanded="false" aria-controls="zoomPanel">Aa</button><button id="full" title="全屏" data-icon="full"></button></div>
+<button id="menu" data-icon="menu">曲库</button><div class="titleBox"><h1></h1><div id="author"></div><div id="meta"></div></div></div>
+<div id="zoomPanel" role="group" aria-label="谱面大小" hidden>
+ <div><b>谱面大小　<span id="zoomValue"></span></b><button id="zoomReset">原大小</button><button id="zoomDone">完成</button></div>
+ <div><button id="smaller" aria-label="缩小谱面">A</button><input id="zoomRange" type="range" min="-3" max="2" step="1" aria-label="谱面缩放" list="sizes"><button id="larger" aria-label="放大谱面">A</button></div>
+ <datalist id="sizes"><option value="-3"><option value="-2"><option value="-1"><option value="0"><option value="1"><option value="2"></datalist>
+ <label><input type="checkbox" id="showFingers" checked>显示和弦指法图</label>
+</div>
+<div class="body"><article></article><section><div id="nextLine" hidden></div><h3>本曲和弦</h3><div id="diagrams"></div></section></div>
+<footer><div id="track"><div></div></div>
+<button id="mic" data-icon="mic">开始跟弹</button>
+<div id="wave"></div><div class="status"><small id="state">等待弹奏</small>
+<div class="heardLine"><strong id="heard">—</strong><span id="technique"></span></div>
+<i id="level" aria-hidden="true" hidden></i><div id="beatDots" aria-hidden="true" hidden></div></div>
+<div class="status target"><small>待弹和弦</small><strong id="goal"></strong></div>
+<button id="back" title="回到开头" data-icon="back"></button><button id="demo" data-icon="play">演示</button>
+</footer></main>
+<dialog><button id="close" aria-label="关闭" data-icon="close"></button><div id="info"></div></dialog><output hidden></output>
+<dialog id="tunePanel" aria-labelledby="tuneTitle">
+ <div class="tuneHeader"><h2 id="tuneTitle" data-icon="tune">吉他调音器</h2><button id="tuneClose" aria-label="关闭调音器" data-icon="close" autofocus></button></div>
+ <div class="tuneBody">
+  <div class="dial">
+   <div class="dialTop"><span>标准调弦</span><span>A4 · 440 Hz</span></div>
+   <div class="readout"><div id="note">—</div><div><b id="pitch">— Hz</b><div id="cents">— 音分</div></div></div>
+   <div class="scale" aria-hidden="true"><i></i><div id="needle" hidden></div></div>
+   <div class="dialLabels"><span>−50</span><span>0</span><span>+50</span></div>
+   <div id="tuneStatus" role="status">等待拨弦</div>
+  </div>
+  <div class="tuneControls">
+   <div class="tuneSelect"><button id="autoString" aria-pressed="true">自动</button><span id="lockHint">点弦号锁定</span></div>
+   <div id="strings" aria-label="从粗弦到细弦"></div>
+   <div id="tuneTip">每次拨一根空弦，让其他弦保持安静</div>
+   <button id="tuneDone">完成调音</button>
+  </div>
+ </div>
+</dialog>
+<script src="ui-5450b5279cf4.js"></script>
+</body></html>
